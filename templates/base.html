@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}Research and development updates from safer-rust on RAPx standard library verification, Rust Project Goals, and the Rust ecosystem.{% endblock %}">
+  <title>{% if title %}{{ title }} · {% endif %}safer-rust blog</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="{{ href('assets/hermit-crab-mark.png') }}">
+  <link rel="stylesheet" href="{{ href('assets/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ href() }}">
+        <img class="brand-mark" src="{{ href('assets/hermit-crab-mark.png') }}" width="40" height="40" alt="">
+        <span>safer-rust<span class="brand-blog">/ blog</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ href('posts/') }}" {% if title == 'All posts' %}aria-current="page"{% endif %}>All posts</a>
+        {% for slug, topic in topics.items() %}
+        <a href="{{ href('topics/' ~ slug ~ '/') }}" {% if slug == current_topic %}aria-current="page"{% endif %}>{{ topic.name }}</a>
+        {% endfor %}
+        <a class="github-link" href="https://github.com/safer-rust">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="{{ href() }}">safer-rust<span>.</span></a>
+      <a href="https://github.com/safer-rust/RAPx">RAPx on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

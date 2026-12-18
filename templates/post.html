@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block main %}
+<article class="reading-column article">
+  <p class="breadcrumb"><a href="{{ href() }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ href('topics/' ~ post.topic ~ '/' if post.topic in topics else 'posts/') }}">{{ topic_name(post.topic) }}</a></p>
+  <header class="article-header">
+    {% if post.date %}<time datetime="{{ post.date }}">{{ post.date }}</time>{% endif %}
+    <h1>{{ post.title }}</h1>
+    <p class="page-summary">{{ post.summary }}</p>
+  </header>
+  <div class="article-body">{{ post.body }}</div>
+</article>
+{% endblock %}

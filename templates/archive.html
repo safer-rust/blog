@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "post-list.html" import post_list with context %}
+{% block main %}
+<section class="reading-column archive">
+  <p class="breadcrumb"><a href="{{ href() }}">Home</a> <span aria-hidden="true">/</span> Archive</p>
+  <h1>{{ title }}</h1>
+  {% if details %}<p class="page-summary">{{ details.description }}</p>{% endif %}
+  {{ post_list(posts, heading='h2') }}
+  {% if details and details.resource %}
+  <p><a class="text-link" href="{{ details.resource[1] }}">{{ details.resource[0] }} <span aria-hidden="true">↗</span></a></p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% macro post_list(posts, heading='h3') %}
+  {% if posts %}
+  <ul class="post-list">
+    {% for post in posts %}
+    <li>
+      <article class="post-preview">
+        <p class="post-meta">
+          <span class="topic-label {{ post.topic }}">{{ topic_name(post.topic) }}</span>
+          {% if post.date %}<time datetime="{{ post.date }}">{{ post.date }}</time>{% endif %}
+        </p>
+        <{{ heading }}><a href="{{ href(post.path) }}">{{ post.title }} <span aria-hidden="true">↗</span></a></{{ heading }}>
+        <p>{{ post.summary }}</p>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-state">No posts yet.</p>
+  {% endif %}
+{% endmacro %}

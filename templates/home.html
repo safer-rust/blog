@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "post-list.html" import post_list with context %}
+{% block main %}
+<section class="hero" aria-labelledby="intro-title">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="signal" aria-hidden="true"></span> SAFER-RUST BLOG</p>
+    <h1 id="intro-title">Rust safety<br><span>research</span></h1>
+    <p class="hero-description">Updates from safer-rust on how RAPx verifies the Rust standard library, the Rust Project Goals we follow, and what we learn from the wider ecosystem.</p>
+    <a class="primary-link" href="#latest">Read the latest posts <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="diagram">
+      <div class="orbit orbit-outer"></div>
+      <div class="orbit orbit-middle"></div>
+      <div class="orbit orbit-inner"></div>
+      <div class="diagram-axis"></div>
+      <span class="module module-core">core</span>
+      <span class="module module-alloc">alloc</span>
+      <span class="module module-std">std</span>
+      <span class="diagram-center">Rust</span>
+    </div>
+    <span class="diagram-caption">RUST STANDARD LIBRARY</span>
+  </div>
+</section>
+
+<div class="home-sections">
+  <section id="latest" aria-labelledby="latest-title">
+    <div class="section-heading">
+      <h2 id="latest-title">Latest posts</h2>
+    </div>
+    {{ post_list(posts) }}
+  </section>
+
+  <nav aria-labelledby="topics-title">
+    <div class="section-heading"><h2 id="topics-title">Topics</h2></div>
+    <ul class="topic-list">
+      {% for slug, topic in topics.items() %}
+      <li>
+        <a href="{{ href('topics/' ~ slug ~ '/') }}">
+          <strong>{{ topic.name }}</strong>
+          <span class="topic-description">{{ topic.description }}</span>
+          <span class="topic-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</div>
+{% endblock %}
