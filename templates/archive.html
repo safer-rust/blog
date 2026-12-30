@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "post-list.html" import post_list with context %}
+{% block main %}
+<section class="reading-column archive">
+  <h1 class="visually-hidden">Posts</h1>
+  {{ post_list(posts) }}
+</section>
+{% endblock %}

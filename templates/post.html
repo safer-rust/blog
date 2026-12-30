@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block main %}
+<article class="reading-column article{% if post.toc %} with-toc{% endif %}">
+  <header class="article-header">
+    <h1>{{ post.title }}</h1>
+    {% if post.date %}<time datetime="{{ post.date }}">{{ post.date }}</time>{% endif %}
+    {% if post.show_summary %}<p class="page-summary">{{ post.summary }}</p>{% endif %}
+  </header>
+  {% if post.toc %}
+  <nav class="article-nav" aria-label="Table of contents">
+    <details>
+      <summary>On this page</summary>
+      {{ post.toc }}
+    </details>
+  </nav>
+  <script defer src="{{ href('assets/toc.js') }}"></script>
+  {% endif %}
+  <div class="article-body">{{ post.body }}</div>
+</article>
+{% endblock %}
